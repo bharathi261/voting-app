@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: voting-deployment
+  namespace: vote
+  labels:
+    app: voting
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: voting
+  template:
+    metadata:
+      labels:
+        app: voting
+    spec:
+      containers:
+      - name: voting
+        image: kodekloud/examplevotingapp_vote:v1
+        ports:
+        - containerPort: 80
+        env:
+        - name: REDIS_HOST
+          value: "redis"
